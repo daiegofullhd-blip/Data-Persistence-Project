@@ -310,6 +310,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuUIController
   playerNameInput: {fileID: 1963803335}
   validationText: {fileID: 1560536960}
+  bestScoreText: {fileID: 2063594351}
   startButton: {fileID: 2063812138}
   exitButton: {fileID: 1326433609}
 --- !u!114 &116303041

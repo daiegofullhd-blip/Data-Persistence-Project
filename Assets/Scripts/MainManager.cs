@@ -12,6 +12,7 @@ public class MainManager : MonoBehaviour
     public Rigidbody Ball;
 
     public Text ScoreText;
+    public Text BestScoreText;
     public GameObject GameOverText;
 
     private bool m_Started = false;
@@ -19,32 +20,14 @@ public class MainManager : MonoBehaviour
 
     private bool m_GameOver = false;
 
-    // MIGRATED: InputAction replaces Input.GetKeyDown(KeyCode.Space)
-    private InputAction m_LaunchAction;
-
-    // MIGRATED: bind the Space key as a button action
-    void Awake()
-    {
-        m_LaunchAction = new InputAction("Launch", InputActionType.Button, "<Keyboard>/space");
-    }
-
-    // MIGRATED: enable the action while the component is active
-    void OnEnable()
-    {
-        m_LaunchAction.Enable();
-    }
-
-    // MIGRATED: disable the action when the component is inactive
-    void OnDisable()
-    {
-        m_LaunchAction.Disable();
-    }
+    public int CurrentScore => m_Points;
 
     // Start is called before the first frame update
     void Start()
     {
         m_Points = 0;
         RefreshScoreText();
+        RefreshBestScoreText();
 
         const float step = 0.6f;
         int perLine = Mathf.FloorToInt(4.0f / step);
@@ -66,7 +49,7 @@ public class MainManager : MonoBehaviour
     {
         if (!m_Started)
         {
-            if (m_LaunchAction.WasPressedThisFrame()) // MIGRATED: was Input.GetKeyDown(KeyCode.Space)
+            if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 m_Started = true;
                 float randomDirection = Random.Range(-1.0f, 1.0f);
@@ -79,7 +62,7 @@ public class MainManager : MonoBehaviour
         }
         else if (m_GameOver)
         {
-            if (m_LaunchAction.WasPressedThisFrame()) // MIGRATED: was Input.GetKeyDown(KeyCode.Space)
+            if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 RestartGame();
             }
@@ -89,7 +72,12 @@ public class MainManager : MonoBehaviour
     void AddPoint(int point)
     {
         m_Points += point;
+        if (DataManager.Instance != null)
+        {
+            DataManager.Instance.TryUpdateHighScore(m_Points);
+        }
         RefreshScoreText();
+        RefreshBestScoreText();
     }
 
     public void GameOver()
@@ -112,5 +100,21 @@ public class MainManager : MonoBehaviour
     {
         var playerName = DataManager.Instance != null ? DataManager.Instance.PlayerName : "Player";
         ScoreText.text = $"{playerName} — Score: {m_Points}";
+    }
+
+    private void RefreshBestScoreText()
+    {
+        if (BestScoreText == null)
+        {
+            return;
+        }
+
+        if (DataManager.Instance == null || DataManager.Instance.BestScore <= 0)
+        {
+            BestScoreText.text = "Best Score: 0";
+            return;
+        }
+
+        BestScoreText.text = $"Best Score: {DataManager.Instance.BestPlayerName} — {DataManager.Instance.BestScore}";
     }
 }

@@ -7,6 +7,7 @@ public class MenuUIController : MonoBehaviour
 {
     [SerializeField] private TMP_InputField playerNameInput;
     [SerializeField] private TMP_Text validationText;
+    [SerializeField] private TMP_Text bestScoreText;
     [SerializeField] private Button startButton;
     [SerializeField] private Button exitButton;
 
@@ -20,6 +21,7 @@ public class MenuUIController : MonoBehaviour
     {
         validationText.text = string.Empty;
         playerNameInput.text = DataManager.Instance != null ? DataManager.Instance.PlayerName : string.Empty;
+        RefreshBestScoreText();
         playerNameInput.Select();
     }
 
@@ -50,5 +52,21 @@ public class MenuUIController : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    private void RefreshBestScoreText()
+    {
+        if (bestScoreText == null)
+        {
+            return;
+        }
+
+        if (DataManager.Instance == null || DataManager.Instance.BestScore <= 0)
+        {
+            bestScoreText.text = "Best Score: Be the first!";
+            return;
+        }
+
+        bestScoreText.text = $"Best Score: {DataManager.Instance.BestPlayerName} — {DataManager.Instance.BestScore}";
     }
 }
