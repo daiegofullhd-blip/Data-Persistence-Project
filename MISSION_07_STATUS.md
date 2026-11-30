@@ -1,6 +1,6 @@
 # Mission 7 Status
 
-Última actualización: 2026-11-29 (America/Mexico_City)
+Última actualización: 2026-11-30 (America/Mexico_City)
 
 ## Proyectos
 
@@ -24,7 +24,7 @@
 | 9. Nombre entre escenas | VERIFIED | Diego y Alex introducidos en partidas consecutivas; nombre visible con score. |
 | 10. High score JSON | VERIFIED | Puntos por destrucción física, menor score no reemplaza, mayor score sí y persiste en nueva sesión. |
 | 11. UI y reinicio | VERIFIED | 1280x720 y 1920x1080, regreso al menú, flechas y `RestartGame()` verificados. |
-| 12. Control de versiones | VERIFIED | Commits locales y estados limpios comprobados. Publicación GitHub: BLOCKED por autorización separada. |
+| 12. Control de versiones | VERIFIED | Commits locales y estados limpios comprobados. Repositorio público creado y rama `main` publicada en GitHub. |
 | 13. QA final | VERIFIED | Cero errores de compilación/consola, cero Missing Scripts y referencias obligatorias asignadas. |
 | 14. Evidencias/reporte | VERIFIED | Exactamente seis PNG y reporte final creados. |
 
@@ -42,7 +42,7 @@
 - `79f711e` Initial commit: starter breakout game
 - `90cdff6` Add player name and scene data persistence
 - `1dda179` Implement persistent high score using JSON
-- `Add Mission 7 report and evidence` (commit final de documentación)
+- `57546ee` Add Mission 7 report and evidence
 
 ## Prueba pendiente del usuario
 
@@ -50,6 +50,8 @@
 
 ## Publicación
 
-- Repositorios remotos y URLs: no creados.
-- Motivo: la orden exige autorización separada antes de publicar código públicamente.
+- Repositorio público: `https://github.com/daiegofullhd-blip/Data-Persistence-Project`
+- Rama predeterminada: `main`.
+- Remoto local: `origin`.
+- Publicación comprobada el 2026-11-30 después de recibir autorización explícita.
 
